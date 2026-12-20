@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Marcya 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100817;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp linear infinite;
+    opacity: .8;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    transition: 1s;
+}
+
+#opening {
+    z-index: 2;
+    background: radial-gradient(
+        circle at center,
+        #42203f,
+        #100817 75%
+    );
+}
+
+h1 {
+    color: #ffacd4;
+    font-size: clamp(30px, 7vw, 48px);
+    text-shadow: 0 0 20px #ff4fa3;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4fa3; }
+    to { text-shadow: 0 0 30px #ff8bc6; }
+}
+
+.subtitle {
+    color: #f6c9e3;
+    margin: 18px 0 30px;
+    letter-spacing: 2px;
+}
+
+button {
+    padding: 15px 30px;
+    border: 1px solid #ffacd4;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #e84c96, #a66bd5);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ed65ae77;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px #ff79c4;
+}
+
+#love {
+    display: none;
+    z-index: 1;
+    background: radial-gradient(
+        circle,
+        #35182f,
+        #100817 75%
+    );
+}
+
+#love.show {
+    display: flex;
+    animation: appear 1.5s forwards;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+#message {
+    max-width: 550px;
+    min-height: 120px;
+    line-height: 2;
+    color: #ffe0f0;
+    font-size: 18px;
+    margin: 20px auto;
+}
+
+.signature {
+    color: #ffacd4;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.small {
+    color: #d9b7d1;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+@media(max-width: 500px) {
+    #message { font-size: 16px; }
+    h1 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- HALAMAN PEMBUKA -->
+<section class="screen" id="opening">
+
+    <div class="heart">💗</div>
+
+    <h1>Haii Ciaa!</h1>
+
+    <p class="subtitle">
+        I have a little surprise for you...
+    </p>
+
+    <button onclick="openSurprise()">
+        Buka Kejutan 💌
+    </button>
+
+    <p class="small">
+        Made with love, just for you ♡
+    </p>
+
+</section>
+
+<!-- HALAMAN KEJUTAN -->
+<section class="screen" id="love">
+
+    <div class="heart">💖</div>
+
+    <h1>I LOVE YOU</h1>
+
+    <h2 style="color:#ffacd4; margin-top:10px;">
+        MARCYA ♡
+    </h2>
+
+    <div id="message"></div>
+
+    <p class="signature">
+        From memet 💗
+    </p>
+
+    <p class="small">
+        You are my favorite person. 🦋
+    </p>
+
+</section>
+
+<script>
+
+// PARTICLE ANIMATION
+const stars = document.getElementById("stars");
+
+const symbols = [
+    "💗", "💕", "💖", "♡",
+    "🌸", "🦋", "✨", "🌷"
+];
+
+function createParticle() {
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+    particle.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.fontSize = (12 + Math.random() * 20) + "px";
+    particle.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    stars.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 12000);
+}
+
+setInterval(createParticle, 250);
+
+
+// LOVE LETTER
+const text = [
+    "Hai Marcyaaa... 💗",
+    "Aku sebenarnya punya sesuatu yang ingin aku sampaikan.",
+    "Mungkin aku tidak pandai mengungkapkan perasaan...",
+    "Tapi satu hal yang aku tahu,",
+    "aku sangat senang ketika melihatmu tersenyum.",
+    "Kamu punya cara tersendiri untuk membuat hariku lebih indah.",
+    "Terima kasih sudah menjadi seseorang yang begitu spesial.",
+    "Aku tidak tahu bagaimana hari esok akan berjalan,",
+    "tapi aku berharap masih bisa melihat senyummu.",
+    "Semoga aku punya kesempatan untuk terus menyayangimu.",
+    "",
+    "I LOVE YOU, MONYEY! 💗"
+];
+
+const message = document.getElementById("message");
+
+let line = 0;
+let char = 0;
+
+function typeText() {
+    if (line >= text.length) return;
+
+    const current = text[line];
+
+    if (char < current.length) {
+        message.innerHTML += current.charAt(char);
+        char++;
+
+        setTimeout(typeText, 65);
+    } else {
+        message.innerHTML += "<br>";
+        line++;
+        char = 0;
+
+        setTimeout(typeText, 650);
+    }
+}
+
+
+// OPEN SURPRISE
+function openSurprise() {
+    document.getElementById("opening").style.display = "none";
+
+    const love = document.getElementById("love");
+    love.classList.add("show");
+
+    setTimeout(typeText, 1000);
+}
+
+</script>
+
+</body>
+</html>
